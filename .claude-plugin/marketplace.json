@@ -1,0 +1,11 @@
+{
+  "name": "usage-band",
+  "owner": { "name": "unohoo09" },
+  "plugins": [
+    {
+      "name": "usage-band",
+      "source": "./",
+      "description": "A thin band above the chat box: seven day segments of the weekly usage window, each against its seventh."
+    }
+  ]
+}

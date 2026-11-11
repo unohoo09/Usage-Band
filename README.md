@@ -9,13 +9,24 @@ thin week row underneath. Made on 2026-11-11.
   `t`, `weekly`, `resets`), it seeds past readings from it.
 - `.claude-plugin/plugin.json`, `hooks/hooks.json`, `types/index.d.ts`: manifest, module list, state contract.
   `.claude-plugin/types/` is written by the app and ignored by Git.
+- `.claude-plugin/marketplace.json`: makes this repository a one-plugin marketplace, so the app installs the mod
+  from its GitHub link (2026-11-11T04:39:43+01:00).
 
-## Loading
-- The app loads it from its dev-mods folder, `G:\Claude\.claude\dev-mods\<session id>\`, which holds a directory
-  junction to this folder; it reloads when a turn that edited it ends. That folder belongs to one session, so the
-  band shows only in that session. Removing the junction (`rmdir`, never a recursive delete) turns it off.
-- To show it in every session, the folder has to be named in `CLAUDE_CODE_PLUGIN_DIRS` in the user settings. The
-  app's safety check refused that edit when Claude tried it, so the owner would have to make it.
+## Installing (every session)
+- Desktop app: the + next to the prompt box, Plugins, Add marketplace, paste `unohoo09/Usage-Band` (the repository
+  link works too), then add the plugin `usage-band`. Terminal: `/plugin install usage-band --marketplace
+  unohoo09/Usage-Band`.
+- The repository is private: an install works only on a computer whose Git can read it (here Git Credential Manager
+  holds the GitHub sign-in).
+- An installed copy changes only when `version` in `.claude-plugin/plugin.json` changes. Raise it at every change of
+  behaviour or look, then update the plugin in the app (or turn on auto-update for the marketplace).
+- The mod's readings live in the app's store under the plugin and marketplace names; renaming either starts it empty.
+
+## Loading while developing
+- A zip dropped into the app, or a junction in a session's dev-mods folder (`G:\Claude\.claude\dev-mods\<session
+  id>\`), loads the mod in that one session only; the app reloads it when a turn that edited it ends. Removing the
+  junction (`rmdir`, never a recursive delete) turns it off.
+- With the installed copy on, a dev-mods copy draws a second band: turn the installed one off while testing.
 
 ## The look (the owner's choices)
 - Each bar shows its day's three-letter name at the left; on hover the name gives way to the day's use (one

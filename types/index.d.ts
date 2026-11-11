@@ -1,6 +1,7 @@
+export type Tick = number
+
 declare module 'claude-code' {
   interface PluginState {
-    'usage-band': { tick: number }
+    'usage-band': { tick: Tick }
   }
 }
-export {}
