@@ -42,8 +42,9 @@ thin week row underneath. Made on 2026-11-11.
 - Finer figures (two decimals, asked in 2026-11-11T19:39:33+01:00) do not exist to read: the rate-limit headers carry
   a fraction to two places (0.70), and the usage service (`/api/oauth/usage`) whole percents, as the app's own
   gateway notes say. A mod could call that service with `$.session.authorize()`, but only inside a desktop session:
-  a `claude -p` run has no sign-in (a probe got 401). Anything finer would be an estimate, not a reading. The day's figures show in the picture's
-  tooltip.
+  a `claude -p` run has no sign-in (a probe got 401). Anything finer would be an estimate, not a reading. Offered an
+  estimate between meter steps, the owner chose "keep real figures": the bars show only what the meter reports
+  (2026-11-11T22:58:16+01:00). The day's figures show in the picture's tooltip.
 - A bar is named after the weekday on which it starts, at the weekly reset's hour (a Friday 19:00 reset makes day 1
   "Fri").
 - Colours: track #1C1C1C, past days #378239, today #273F59, over the share #8E6004, text light grey #CCCCCC, week row
