@@ -35,7 +35,10 @@ thin week row underneath. Made on 2026-11-11.
 
 ## The look (the owner's choices)
 - Each bar shows its day's three-letter name at the left; on hover the name gives way to the day's use (one
-  decimal: the meter gives one) and the bar darkens, each with a 50 ms fade. The day's figures show in the picture's
+  decimal: the day ends are interpolated between readings) and the bar darkens, each with a 50 ms fade.
+- The weekly meter reports whole percents. A new day's bar stays empty until the meter passes its value at the day's
+  start; its first fill is then about 7% of the bar (1% of the week is 7% of a seventh). Not a fault
+  (2026-11-11T19:36:38+01:00). The day's figures show in the picture's
   tooltip.
 - A bar is named after the weekday on which it starts, at the weekly reset's hour (a Friday 19:00 reset makes day 1
   "Fri").
