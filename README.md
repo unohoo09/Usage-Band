@@ -24,9 +24,13 @@ thin week row underneath. Made on 2026-11-11.
 - The mod's readings live in the app's store under the plugin and marketplace names; renaming either starts it empty.
 
 ## Loading while developing
-- A zip dropped into the app, or a junction in a session's dev-mods folder (`G:\Claude\.claude\dev-mods\<session
-  id>\`), loads the mod in that one session only; the app reloads it when a turn that edited it ends. Removing the
-  junction (`rmdir`, never a recursive delete) turns it off.
+- A zip dropped into the app uploads the mod to the account's "My Uploads" plugins; the app syncs that copy to its
+  data folder (`Claude-Data\...\rpm\`) and a session started after the upload loads it, frozen at the zip's version.
+  It keeps its own stored readings. A session loads plugins when its process starts: one started before an install
+  keeps what it had until the app restarts (2026-11-11T07:27:18+01:00).
+- A junction in a session's dev-mods folder (`G:\Claude\.claude\dev-mods\<session id>\`) loads the mod in that one
+  session only; the app reloads it when a turn that edited it ends. Removing the junction (`rmdir`, never a recursive
+  delete) turns it off.
 - With the installed copy on, a dev-mods copy draws a second band: turn the installed one off while testing.
 
 ## The look (the owner's choices)
@@ -41,7 +45,7 @@ thin week row underneath. Made on 2026-11-11.
 - Time line: a 2 px light grey (#CCCCCC) line, 3 px high, in today's segment of the week row, at the share of today
   gone. The day counts from the reset hour like the bars, not from midnight (the owner's pick), so the line marks how
   much of the week's time has passed: blue left of it is under the even pace. It moves on a 5-minute redraw
-  (2026-11-11T07:19:52+01:00). Desktop only, like the week row.
+  (2026-11-11T07:19:52+01:00; seen and approved, 2026-11-11T07:27:18+01:00). Desktop only, like the week row.
 - Font: the system's own (system-ui, Segoe UI on Windows) at 12 px. Tried and dropped: Anthropic Serif with Georgia (a
   serif needs more pixels at this size), then Optician Sans; both looked worse.
 - Width: the chat box's columns times 8 px (`CELL_PX`), right on screen. The desktop's slot above the prompt draws a
