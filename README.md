@@ -42,6 +42,9 @@ thin week row underneath. Made on 2026-11-11.
 - Colours: track #1C1C1C, past days #378239, today #273F59, over the share #8E6004, text light grey #CCCCCC, week row
   #257DE0. Bar corners 5.5 px; the week row is 3 px high with rounded ends, segment k full once the week passes k
   sevenths.
+- Over the share, two colours: dark purple #5B3A8C when the day used more than its seventh but the week at the
+  day's end (today: now) is at or under the allowance to that day's end, k sevenths; amber #8E6004 once the week is
+  past it too (2026-11-11T18:29:25+01:00). The tooltip says which.
 - Time line: a 2 px light grey (#CCCCCC) line, 3 px high, in today's segment of the week row, at the share of today
   gone. The day counts from the reset hour like the bars, not from midnight (the owner's pick), so the line marks how
   much of the week's time has passed: blue left of it is under the even pace. It moves on a 5-minute redraw

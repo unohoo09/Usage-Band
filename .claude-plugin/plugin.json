@@ -1,1 +1,1 @@
-{ "name": "usage-band", "version": "0.2.0", "description": "A thin band above the chat box: seven day segments of the weekly usage window, each against its seventh.", "types": "./types/index.d.ts" }
+{ "name": "usage-band", "version": "0.3.0", "description": "A thin band above the chat box: seven day segments of the weekly usage window, each against its seventh.", "types": "./types/index.d.ts" }

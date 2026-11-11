@@ -11,7 +11,9 @@ const SHARE = 100 / 7
 const KEY = 'readings'
 const REPO_LOG = 'local/usage.jsonl' // optional seed, relative to the working directory: only sessions in the repository find it
 const TRACK = '#1C1C1C'
-const FILL = { past: '#378239', today: '#273F59', over: '#8E6004' }
+// covered: over its own seventh, yet the week at the day's end is within the running allowance (input
+// 2026-11-11T18:29:25+01:00); over: past the running allowance too.
+const FILL = { past: '#378239', today: '#273F59', over: '#8E6004', covered: '#5B3A8C' }
 const WEEK_FILL = '#257DE0' // the week row under the day bars
 const TEXT = '#CCCCCC' // light grey (input 2026-11-11T01:23:55+01:00, kept in 2026-11-11T02:12:36+01:00)
 const NOW_W = 2 // width in px of the time line on the week row, drawn in TEXT
@@ -132,7 +134,7 @@ export const register: Register = (on, options) => {
     const { Box, Text } = $.ui.resolve(e)
     const segs: any[] = []
     const tips: any[] = []
-    const days: { name: string; frac: number; isOver: boolean; isToday: boolean; used?: number; tip: string }[] = []
+    const days: { name: string; frac: number; isOver: boolean; isCovered: boolean; isToday: boolean; used?: number; tip: string }[] = []
     for (let k = 1; k <= 7; k++) {
       const dStart = start + (k - 1) * DAY
       const dEnd = dStart + DAY
@@ -144,16 +146,19 @@ export const register: Register = (on, options) => {
       const used = b0 !== undefined && b1 !== undefined ? Math.max(0, b1 - b0) : undefined
       const frac = used === undefined ? 0 : Math.min(1, used / SHARE)
       const isOver = used !== undefined && used > SHARE + 0.05
-      const fill = Math.round(frac * 100)
-      const color = isOver ? 'warning' : k === today ? 'suggestion' : 'success'
       const allowed = k * SHARE
       const weekAtEnd = b1
+      // Over the day's seventh but the week, at the day's end (today: now), at or under the allowance to that day's end.
+      const isCovered = isOver && weekAtEnd !== undefined && weekAtEnd <= allowed + 1e-9
+      const fill = Math.round(frac * 100)
+      const color = isCovered ? FILL.covered : isOver ? 'warning' : k === today ? 'suggestion' : 'success'
+      const overNote = isCovered ? ' (over its share, week within budget)' : isOver ? ' (over, carried share)' : ''
       const tip =
         used === undefined
           ? `${name}: ${isFuture ? 'not started' : 'no reading'} | allowance to end of day ${k}: ${fmt(allowed)}%`
-          : `${name}: used ${fmt(used)}% of ${fmt(SHARE)}%${isOver ? ' (over, carried share)' : ''} | week ${fmt(weekAtEnd!)}% | allowance ${fmt(allowed)}% | left ${fmt(allowed - weekAtEnd!)}%`
+          : `${name}: used ${fmt(used)}% of ${fmt(SHARE)}%${overNote} | week ${fmt(weekAtEnd!)}% | allowance ${fmt(allowed)}% | left ${fmt(allowed - weekAtEnd!)}%`
 
-      days.push({ name, frac, isOver, isToday: k === today, used, tip })
+      days.push({ name, frac, isOver, isCovered, isToday: k === today, used, tip })
       segs.push(
         <Box key={`s${k}`} flexGrow={1} width={1} height={1} backgroundColor="inactive" hover={{ scope: `ub${k}` }}>
           {fill > 0 ? (
@@ -181,7 +186,7 @@ export const register: Register = (on, options) => {
       const gap = 3
       const segW = (W - 2 * pad - 6 * gap) / 7
       const parts = days.map((d, i) => {
-        const col = d.isOver ? FILL.over : d.isToday ? FILL.today : FILL.past
+        const col = d.isCovered ? FILL.covered : d.isOver ? FILL.over : d.isToday ? FILL.today : FILL.past
         const fillW = (d.frac * segW).toFixed(2)
         const value = d.used === undefined ? '--' : `${fmt(d.used)}%`
         return (
