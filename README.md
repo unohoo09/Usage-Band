@@ -9,6 +9,7 @@ thin week row underneath. Made on 2026-11-11.
   `t`, `weekly`, `resets`), it seeds past readings from it.
 - `.claude-plugin/plugin.json`, `hooks/hooks.json`, `types/index.d.ts`: manifest, module list, state contract.
   `.claude-plugin/types/` is written by the app and ignored by Git.
+- `band.test.tsx`: where the time line lands and its redraw timer; run with `claude plugin test <this folder>`.
 - `.claude-plugin/marketplace.json`: makes this repository a one-plugin marketplace, so the app installs the mod
   from its GitHub link (2026-11-11T04:39:43+01:00).
 
@@ -37,6 +38,10 @@ thin week row underneath. Made on 2026-11-11.
 - Colours: track #1C1C1C, past days #378239, today #273F59, over the share #8E6004, text light grey #CCCCCC, week row
   #257DE0. Bar corners 5.5 px; the week row is 3 px high with rounded ends, segment k full once the week passes k
   sevenths.
+- Time line: a 2 px light grey (#CCCCCC) line, 3 px high, in today's segment of the week row, at the share of today
+  gone. The day counts from the reset hour like the bars, not from midnight (the owner's pick), so the line marks how
+  much of the week's time has passed: blue left of it is under the even pace. It moves on a 5-minute redraw
+  (2026-11-11T07:19:52+01:00). Desktop only, like the week row.
 - Font: the system's own (system-ui, Segoe UI on Windows) at 12 px. Tried and dropped: Anthropic Serif with Georgia (a
   serif needs more pixels at this size), then Optician Sans; both looked worse.
 - Width: the chat box's columns times 8 px (`CELL_PX`), right on screen. The desktop's slot above the prompt draws a

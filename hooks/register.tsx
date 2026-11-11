@@ -14,6 +14,8 @@ const TRACK = '#1C1C1C'
 const FILL = { past: '#378239', today: '#273F59', over: '#8E6004' }
 const WEEK_FILL = '#257DE0' // the week row under the day bars
 const TEXT = '#CCCCCC' // light grey (input 2026-11-11T01:23:55+01:00, kept in 2026-11-11T02:12:36+01:00)
+const NOW_W = 2 // width in px of the time line on the week row, drawn in TEXT
+const REDRAW_MS = 5 * 60000 // redraw so the time line moves while the session is idle (1 px is about 15 minutes)
 // The system's own font, as the band first had it (input 2026-11-11T02:20:08+01:00); README.md.
 const FONT = "system-ui,'Segoe UI',sans-serif"
 const CELL_PX = 8 // pixels per terminal cell on the desktop; right on screen (README.md)
@@ -66,6 +68,10 @@ function boundary(rows: Reading[], start: number, T: number): number | undefined
 
 export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
+    // The time line moves with the clock, not with readings: redraw on a timer (a reload cancels it and starts anew).
+    $.clock.every(REDRAW_MS, () => {
+      void update($, tick, n => (n ?? 0) + 1)
+    })
     // Seed history from this repository's usage log when it exists (optional fallback).
     try {
       const text: string = await $.fs.read(REPO_LOG)
@@ -200,6 +206,13 @@ export const register: Register = (on, options) => {
           `<rect x="${x}" y="${WEEK_Y}" width="${(frac * segW).toFixed(2)}" height="3" fill="${WEEK_FILL}" clip-path="url(#w${i})"/>`
         )
       })
+      // The time line: today's segment of the week row marked at the share of today gone, the day running from the
+      // reset hour like the bars (input 2026-11-11T07:19:52+01:00; from the reset hour, not midnight: the owner's pick).
+      // Left of it the week's use is under the even pace, right of it over.
+      const dayFrac = Math.min(1, Math.max(0, (now - start - (today - 1) * DAY) / DAY))
+      const segX = pad + (today - 1) * (segW + gap)
+      const nowX = Math.min(segX + segW - NOW_W, Math.max(segX, segX + dayFrac * segW - NOW_W / 2))
+      const nowLine = `<rect x="${nowX.toFixed(2)}" y="${WEEK_Y}" width="${NOW_W}" height="3" fill="${TEXT}"/>`
       const H = WEEK_Y + 3 + pad
       const source =
         `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
@@ -208,7 +221,7 @@ export const register: Register = (on, options) => {
         `.s:hover .a{opacity:0}.s:hover .b{opacity:1}` +
         `.f{transition:filter 50ms linear}.s:hover .f{filter:brightness(0.8)}</style>` +
         // No band background or border of our own: the desktop slot already draws a container (input 2026-11-11T00:56:09+01:00).
-        `${parts.join('')}${weekParts.join('')}</svg>`
+        `${parts.join('')}${weekParts.join('')}${nowLine}</svg>`
       if (PROBE) {
         const Lbl = ({ t }: { t: string }) => <Text>{t} </Text>
         return (
